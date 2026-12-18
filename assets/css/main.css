@@ -1734,7 +1734,7 @@ html:not(.speakers-ready) .speaker-slot:focus-within .speaker-flip-inner {
 .price-features li svg { width: 16px; height: 16px; color: var(--teal); flex-shrink: 0; }
 
 /* ═══════════════════════════════════════
-   PRACTICAL INFO — ACCORDION
+   PRACTICAL INFO: ACCORDION
    ═══════════════════════════════════════ */
 .accordion { max-width: 800px; margin: 0 auto; }
 
@@ -1995,7 +1995,7 @@ footer {
 /* ═══════════════════════════════════════
    RESPONSIVE
    ═══════════════════════════════════════ */
-/* Nav logo — full/short variants */
+/* Nav logo: full/short variants */
 .nav-logo-short { display: none; }
 
 /* seven links: the full logo needs more than 1,060 px */
