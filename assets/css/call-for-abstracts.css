@@ -79,7 +79,7 @@ html { scroll-padding-top: 80px; }
 .hero-art .art-badge { animation: float 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 
 /* ═══════════════════════════════════════
-   KEY DATES – TIMELINE
+   KEY DATES: TIMELINE
    ═══════════════════════════════════════ */
 .timeline {
   list-style: none;
@@ -185,7 +185,7 @@ html { scroll-padding-top: 80px; }
 .step .btn { margin-top: 18px; align-self: flex-start; }
 
 /* ═══════════════════════════════════════
-   STEP 1 IN DETAIL – PROFILE PANEL
+   STEP 1 IN DETAIL: PROFILE PANEL
    ═══════════════════════════════════════ */
 .profile-panel {
   margin-top: 36px;
@@ -413,7 +413,7 @@ html { scroll-padding-top: 80px; }
 .formats-note--posters { max-width: 760px; } /* as wide as the pair of format cards */
 
 /* ═══════════════════════════════════════
-   FAQ – ACCORDION
+   FAQ: ACCORDION
    ═══════════════════════════════════════ */
 .accordion-trigger { gap: 16px; line-height: 1.45; }
 .accordion-q { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }

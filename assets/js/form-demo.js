@@ -1,4 +1,4 @@
-/* Form walkthroughs – each .fd[data-demo-name] plays the steps listed in its .fd-steps
+/* Form walkthroughs: each .fd[data-demo-name] plays the steps listed in its .fd-steps
    on an HTML copy of OpenReview. The notes come from that list, so the text version and
    the animation always say the same. Screens are .fd-screen elements with data-url.
    All example data below is fictional. */
