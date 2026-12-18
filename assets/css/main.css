@@ -520,6 +520,10 @@ nav.scrolled .nav-submenu { top: calc(100% + 18px); } /* below the bar's bottom 
   flex-shrink: 0;
 }
 
+/* The organisers' line wraps on narrow screens; the icon flows with the text so that it stays next to it. */
+.hero-meta-org { display: block; }
+.hero-meta-org svg { display: inline-block; margin-right: 8px; vertical-align: -0.2em; }
+
 .hero-actions {
   display: flex;
   gap: 14px;
