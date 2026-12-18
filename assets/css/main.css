@@ -1915,6 +1915,23 @@ footer {
 
 .footer-copy { font-size: 0.8rem; color: var(--text-muted); }
 
+/* "Cookie settings": hidden in the HTML, shown by analytics.js */
+.footer-consent {
+  min-height: 24px;
+  padding: 4px 0;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.footer-consent:hover { color: var(--accent); }
+
 /* ═══════════════════════════════════════
    STICKY CTA
    ═══════════════════════════════════════ */
@@ -1991,6 +2008,92 @@ footer {
 }
 
 .back-to-top svg { width: 18px; height: 18px; }
+
+/* ═══════════════════════════════════════
+   COOKIE CONSENT BANNER (built by analytics.js, docs/analytics.md)
+   ═══════════════════════════════════════ */
+.consent-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-hover);
+  box-shadow: 0 -8px 40px rgba(0,0,0,0.5);
+  padding: 18px 24px calc(18px + env(safe-area-inset-bottom, 0px));
+}
+
+.consent-banner[hidden] { display: none; }
+
+.consent-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.consent-text {
+  margin: 0;
+  max-width: 78ch;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.consent-status { color: var(--text-secondary); }
+
+.consent-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 12px;
+}
+
+/* Both choices look the same: neither is pushed */
+.consent-btn {
+  min-width: 10.5rem;
+  padding: 11px 22px;
+  border-radius: 100px;
+  border: 1px solid var(--text-primary);
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.consent-btn:hover {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+/* While the banner is open, the floating buttons sit above it and the page can scroll past it */
+.consent-open body { padding-bottom: var(--consent-h, 0px); }
+.consent-open .sticky-cta,
+.consent-open .back-to-top { bottom: calc(var(--consent-h, 0px) + 16px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .consent-banner:not([hidden]) { animation: consent-in 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+  @keyframes consent-in {
+    from { transform: translateY(100%); }
+    to { transform: none; }
+  }
+}
+
+@media (max-width: 768px) {
+  .consent-banner { padding: 16px 20px calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .consent-inner { flex-direction: column; align-items: stretch; }
+  .consent-btn { flex: 1 1 0; min-width: 0; padding: 11px 8px; white-space: nowrap; }
+}
+
+@media (max-width: 420px) {
+  .consent-text { font-size: 0.84rem; line-height: 1.55; }
+}
 
 /* ═══════════════════════════════════════
    RESPONSIVE
