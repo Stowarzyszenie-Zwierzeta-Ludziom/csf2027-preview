@@ -6,6 +6,7 @@
    - The choice is kept in localStorage ("csf-consent") for about six months. A missing, expired or
      damaged record, or one from an older CONSENT_VERSION, counts as no choice: the banner shows again.
      If the browser blocks storage, no choice can be kept: no banner, and Google never loads.
+   - The banner links to the privacy notice (privacy/index.html), which describes all of this.
    - "Cookie settings" in the footer of every page reopens the banner. Rejecting after accepting
      deletes the Google Analytics cookies and reloads the page, so the Google script is gone.
    - Kill switch: set ENABLED to false. The banner and the footer button disappear, Google never
@@ -24,12 +25,13 @@
     { event: 'submission_click', match: 'openreview.net/group?id=CSF/2027/Conference' }
   ];
   const STORAGE_KEY = 'csf-consent';
-  const CONSENT_VERSION = 1;              // raise it when the banner's text or purpose changes: everyone is asked again
+  const CONSENT_VERSION = 2;              // raise it when the banner's text or purpose changes: everyone is asked again
   const MAX_AGE_MS = 182 * 24 * 60 * 60 * 1000;
 
   const TEXT = 'With your consent, we use Google Analytics cookies to see how visitors find and use this website. ' +
     'Nothing is sent to Google unless you accept. You can change your choice at any time under ' +
     '“Cookie settings” at the bottom of each page.';
+  const PRIVACY_URL = new URL('../../privacy/', document.currentScript.src).href; // works on the live site and on the preview
   const CURRENT = { granted: 'Your current choice: analytics accepted.', denied: 'Your current choice: analytics rejected.' };
 
   const root = document.documentElement;
@@ -143,6 +145,7 @@
   const banner = document.createElement('section');
   banner.className = 'consent-banner';
   banner.id = 'consentBanner';
+  banner.lang = 'en'; // the banner is in English also on the Polish pages
   banner.setAttribute('aria-label', 'Cookie consent');
   banner.hidden = true;
 
@@ -150,7 +153,11 @@
   inner.className = 'consent-inner';
   const text = document.createElement('p');
   text.className = 'consent-text';
-  text.textContent = TEXT;
+  text.textContent = TEXT + ' ';
+  const privacyLink = document.createElement('a');
+  privacyLink.href = PRIVACY_URL;
+  privacyLink.textContent = 'Privacy notice';
+  text.appendChild(privacyLink);
   const status = document.createElement('span');
   status.className = 'consent-status';
   text.appendChild(status);

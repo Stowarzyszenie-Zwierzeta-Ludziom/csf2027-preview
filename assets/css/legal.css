@@ -1,0 +1,90 @@
+/* Legal pages (privacy/index.html and terms/index.html), loaded after main.css.
+   main.css gives the theme, font, navigation, footer, buttons and the reduced-motion rules; this
+   file holds only the pattern of a long text page. Class names start with "lg-".
+   See docs/legal-pages.md. */
+
+html { scroll-padding-top: 90px; } /* anchor links land below the fixed navigation */
+
+/* ═══════════════════════════════════════
+   PAGE HEADER
+   ═══════════════════════════════════════ */
+.lg-hero {
+  padding: 140px 0 56px;
+  background:
+    radial-gradient(ellipse 55% 75% at 85% 20%, rgba(247,209,23,0.06), transparent 65%),
+    #121212;
+  border-bottom: 1px solid var(--border);
+}
+
+.lg-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 22px; list-style: none; font-size: 0.8rem; color: var(--text-secondary); }
+.lg-breadcrumb a { display: inline-block; padding: 3px 0; color: var(--text-secondary); } /* 24 px target height */
+.lg-breadcrumb a:hover { color: var(--accent); }
+.lg-breadcrumb li + li::before { content: '/'; margin-right: 8px; color: var(--text-muted); }
+
+.lg-hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.2rem); margin-bottom: 18px; }
+.lg-hero h1 .accent { color: var(--accent); }
+.lg-lead { font-size: 1.05rem; line-height: 1.7; }
+.lg-updated { margin-top: 14px; font-size: 0.88rem; color: var(--text-muted); }
+.lg-lang { display: flex; gap: 4px 18px; margin-top: 10px; font-size: 0.88rem; }
+.lg-lang a, .lg-lang span { padding: 3px 0; }
+.lg-lang a { text-decoration: underline; text-underline-offset: 3px; }
+.lg-lang span { font-weight: 600; color: var(--text-primary); }
+
+/* ═══════════════════════════════════════
+   CONTENTS + TEXT
+   ═══════════════════════════════════════ */
+.lg-body { padding: 64px 0 96px; }
+.lg-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 72px; align-items: start; }
+
+/* main.css styles every <nav> as the fixed top bar; the page's own contents list stays in the flow */
+.lg-toc { position: sticky; top: 100px; z-index: auto; max-height: calc(100vh - 120px); padding: 0; overflow-y: auto; background: none; transition: none; }
+.lg-toc-label { margin-bottom: 12px; font-size: 0.73rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+.lg-toc ol { list-style: none; border-left: 1px solid var(--border-hover); }
+.lg-toc a { display: block; padding: 7px 0 7px 18px; font-size: 0.9rem; line-height: 1.45; color: var(--text-secondary); }
+.lg-toc a:hover { color: var(--accent); }
+
+.lg-text { max-width: 760px; }
+.lg-text section { padding: 0; }
+.lg-text section + section { margin-top: 56px; padding-top: 56px; border-top: 1px solid var(--border); }
+.lg-text h2 { margin-bottom: 18px; font-size: clamp(1.4rem, 2.4vw, 1.8rem); }
+.lg-text h3 { margin: 30px 0 10px; font-size: 1.05rem; letter-spacing: -0.01em; }
+.lg-text p, .lg-text li { max-width: none; font-size: 1rem; line-height: 1.75; color: var(--text-secondary); }
+.lg-text p + p, .lg-text ul + p, .lg-text p + ul { margin-top: 14px; }
+.lg-text strong { color: var(--text-primary); font-weight: 600; }
+.lg-text a { text-decoration: underline; text-decoration-color: rgba(247,209,23,0.4); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.lg-text a:hover { text-decoration-color: currentColor; }
+.lg-text ul { list-style: none; display: grid; gap: 8px; }
+.lg-text li { position: relative; padding-left: 20px; }
+.lg-text li::before { content: ''; position: absolute; top: 0.72em; left: 2px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.lg-text ol { list-style: none; display: grid; gap: 12px; counter-reset: lg; }
+.lg-text ol li { padding-left: 32px; counter-increment: lg; }
+.lg-text ol li::before { content: counter(lg) '.'; top: 0; left: 0; width: auto; height: auto; border-radius: 0; background: none; font-weight: 700; color: var(--accent); }
+.lg-text code { font-family: var(--font-mono); font-size: 0.88em; color: var(--text-primary); overflow-wrap: anywhere; }
+
+/* "Cookie settings" inside the text: hidden in the HTML, shown by analytics.js like the footer button */
+.lg-settings { margin-top: 20px; }
+
+/* ═══════════════════════════════════════
+   TABLE (rows become blocks on phones; the roles in the HTML keep it a table for screen readers)
+   ═══════════════════════════════════════ */
+.lg-table { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 0.92rem; line-height: 1.55; }
+.lg-table th, .lg-table td { padding: 14px 16px 14px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border-hover); }
+.lg-table thead th { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+.lg-table tbody th { font-weight: 600; color: var(--text-primary); }
+.lg-table td { color: var(--text-secondary); }
+
+@media (max-width: 900px) {
+  .lg-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .lg-toc { position: static; max-height: none; }
+}
+
+@media (max-width: 600px) {
+  .lg-hero { padding: 116px 0 44px; }
+  .lg-body { padding: 44px 0 72px; }
+  .lg-text section + section { margin-top: 40px; padding-top: 40px; }
+  .lg-table, .lg-table tbody, .lg-table tr, .lg-table th, .lg-table td { display: block; }
+  .lg-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lg-table tr { padding: 16px 0; border-bottom: 1px solid var(--border-hover); }
+  .lg-table th, .lg-table td { padding: 3px 0; border-bottom: none; }
+  .lg-table td::before { content: attr(data-label) ': '; color: var(--text-muted); }
+}

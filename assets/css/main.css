@@ -1915,10 +1915,14 @@ footer {
 
 .footer-copy { font-size: 0.8rem; color: var(--text-muted); }
 
-/* "Cookie settings": hidden in the HTML, shown by analytics.js */
+.footer-legal { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 24px; }
+
+/* "Privacy" and "Cookie settings" look the same; the button is hidden in the HTML and shown by analytics.js */
+.footer-legal a,
 .footer-consent {
   min-height: 24px;
   padding: 4px 0;
+  line-height: 1.4;
   background: none;
   border: none;
   color: var(--text-muted);
@@ -1930,6 +1934,8 @@ footer {
   transition: color var(--transition);
 }
 
+.footer-legal a:hover,
+.footer-legal a[aria-current="page"],
 .footer-consent:hover { color: var(--accent); }
 
 /* ═══════════════════════════════════════
@@ -2046,6 +2052,9 @@ footer {
 }
 
 .consent-status { color: var(--text-secondary); }
+
+.consent-text a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.consent-text a:hover { color: var(--accent-hover); }
 
 .consent-actions {
   display: flex;
