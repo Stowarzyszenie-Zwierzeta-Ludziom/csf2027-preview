@@ -1,6 +1,6 @@
 # csf2027.pl – preview
 
-A preview of https://csf2027.pl: the snapshot of commit `ffe28f5` of the private repository
+A preview of https://csf2027.pl: the snapshot of commit `6659fab` of the private repository
 `Stowarzyszenie-Zwierzeta-Ludziom/csf2027-site`, built on 2026-12-22 with `tools/build_preview.py`.
 It is updated by hand, so it can be older than the repository.
 
